@@ -22,9 +22,9 @@ public class ModPotions {
 
 
     public static final RegistryEntry<Potion> CHAINED = registerPotion("chained",
-            new Potion("chained", new StatusEffectInstance(ModStatusEffects.CHAINED, 1800, 0)));
+            new Potion("chained", new StatusEffectInstance(ModStatusEffects.CHAINED, 900, 0)));
     public static final RegistryEntry<Potion> LONG_CHAINED = registerPotion("long_chained",
-            new Potion("chained", new StatusEffectInstance(ModStatusEffects.CHAINED, 4800, 0)));
+            new Potion("chained", new StatusEffectInstance(ModStatusEffects.CHAINED, 1800, 0)));
 
 
 

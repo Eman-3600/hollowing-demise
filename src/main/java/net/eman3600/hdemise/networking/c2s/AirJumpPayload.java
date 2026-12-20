@@ -3,6 +3,7 @@ package net.eman3600.hdemise.networking.c2s;
 import io.netty.buffer.ByteBuf;
 import net.eman3600.hdemise.cardinal_components.SoulComponent;
 import net.eman3600.hdemise.init.custom.ModSoulTypes;
+import net.eman3600.hdemise.init.entity.ModStatusEffects;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.packet.CustomPayload;
@@ -35,7 +36,7 @@ public record AirJumpPayload(boolean beginning) implements CustomPayload {
         SoulComponent sc = SoulComponent.of(context.player());
 
         if (sc != null && !context.player().isSpectator() && context.player().getVehicle() == null && !context.player().getAbilities().flying) {
-            sc.setJetting(sc.getSoul() > 0 && payload.beginning() && !context.player().isOnGround() && sc.getSoulType() == ModSoulTypes.CONSTRUCT && sc.isJetEnabled());
+            sc.setJetting(sc.getSoul() > 0 && payload.beginning() && !context.player().isOnGround() && !context.player().hasStatusEffect(ModStatusEffects.CHAINED) && sc.getSoulType() == ModSoulTypes.CONSTRUCT && sc.isJetEnabled());
         }
     }
 }

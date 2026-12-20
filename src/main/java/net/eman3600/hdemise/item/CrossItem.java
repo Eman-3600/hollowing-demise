@@ -42,7 +42,7 @@ public class CrossItem extends Item {
                 SoulComponent sc = SoulComponent.of(player);
 
                 if (sc.getSoulType().canVanish()) {
-                    player.addStatusEffect(new StatusEffectInstance(ModStatusEffects.BLOCKED, BLOCK_DURATION), user);
+                    player.addStatusEffect(new StatusEffectInstance(ModStatusEffects.CHAINED, BLOCK_DURATION), user);
                     player.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, GLOW_DURATION), user);
 
                     if (sc.isGhost()) {

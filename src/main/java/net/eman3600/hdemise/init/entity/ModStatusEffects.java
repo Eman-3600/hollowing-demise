@@ -32,7 +32,6 @@ public class ModStatusEffects {
             .addAttributeModifier(ModAttributes.MAX_SOUL, Identifier.of(MODID, "effect.totem_power"), 1, EntityAttributeModifier.Operation.ADD_VALUE));
 
     public static final RegistryEntry<StatusEffect> CHAINED = register("chained", new ModStatusEffect(StatusEffectCategory.HARMFUL, 0x495065));
-    public static final RegistryEntry<StatusEffect> BLOCKED = register("blocked", new ModStatusEffect(StatusEffectCategory.HARMFUL, 0x962300));
     public static final RegistryEntry<StatusEffect> SOUL_REGEN = register("soul_regen", new ModStatusEffect(StatusEffectCategory.BENEFICIAL, 0x4b7d7d)
             .addAttributeModifier(EntityAttributes.ATTACK_DAMAGE, Identifier.of(MODID, "effect.totem_power"), -2, EntityAttributeModifier.Operation.ADD_VALUE));
     public static final RegistryEntry<StatusEffect> SOUL_POWER = register("soul_power", new ModStatusEffect(StatusEffectCategory.BENEFICIAL, 0x60f5fa)

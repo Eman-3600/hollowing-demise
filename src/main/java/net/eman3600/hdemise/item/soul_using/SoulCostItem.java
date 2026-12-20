@@ -19,7 +19,7 @@ public interface SoulCostItem {
 
     default boolean canAffordSoul(PlayerEntity player, ItemStack stack) {
         if (player != null)
-            return SoulComponent.of(player).getSoul() >= getSoulCost(player, stack) || player.isCreative();
+            return SoulComponent.of(player).canAffordSoul(getSoulCost(player, stack));
         return false;
     }
     default Text getTooltipSoul(ItemStack stack) {

@@ -348,7 +348,7 @@ public class SoulComponent implements AutoSyncedComponent, ServerTickingComponen
     }
 
     public boolean canAffordSoul(int cost) {
-        return this.soul >= cost || player.isCreative();
+        return (this.soul >= cost && !player.hasStatusEffect(ModStatusEffects.CHAINED)) || player.isCreative();
     }
 
     public void spendSoul(int cost) {
@@ -362,7 +362,7 @@ public class SoulComponent implements AutoSyncedComponent, ServerTickingComponen
     }
 
     public boolean canVanish() {
-        return (soul > 0 || player.isCreative() || !usesSoul()) && getSoulType().canVanish() && !player.hasStatusEffect(ModStatusEffects.BLOCKED) && !focusing && !curing;
+        return (soul > 0 || player.isCreative() || !usesSoul()) && getSoulType().canVanish() && !player.hasStatusEffect(ModStatusEffects.CHAINED) && !focusing && !curing;
     }
 
     public boolean canCure() {
