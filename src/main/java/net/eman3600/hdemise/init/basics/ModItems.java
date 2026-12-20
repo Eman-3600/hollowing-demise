@@ -87,9 +87,7 @@ public class ModItems {
             new SoulAttribute(EntityAttributes.STEP_HEIGHT, .6d, Operation.ADD_VALUE)
     )), new Item.Settings());
     public static final Item DEMON_SCROLL = register("demon_scroll", (settings -> new AttributeAugmentItem(
-            settings,
-            new SoulAttribute(ModAttributes.MAX_SOUL, 5d, Operation.ADD_VALUE),
-            new SoulAttribute(ModAttributes.FOCUS_POWER, 2d, Operation.ADD_VALUE),
+            settings, 1,
             new SoulAttribute(EntityAttributes.MAX_HEALTH, -6d, Operation.ADD_VALUE)
     )), new Item.Settings());
     public static final Item CRYSTAL_BALL = register("crystal_ball", (settings -> new AttributeAugmentItem(

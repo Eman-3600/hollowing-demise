@@ -14,11 +14,11 @@ import static net.eman3600.hdemise.HDemise.MODID;
 public class ModPotions {
 
     public static final RegistryEntry<Potion> SOUL_REGEN = registerPotion("soul_regen",
-            new Potion("soul_regen", new StatusEffectInstance(ModStatusEffects.SOUL_REGEN, 3600, 0)));
+            new Potion("soul_regen", new StatusEffectInstance(ModStatusEffects.SOUL_REGEN, 1800, 0)));
     public static final RegistryEntry<Potion> LONG_SOUL_REGEN = registerPotion("long_soul_regen",
-            new Potion("soul_regen", new StatusEffectInstance(ModStatusEffects.SOUL_REGEN, 9600, 0)));
+            new Potion("soul_regen", new StatusEffectInstance(ModStatusEffects.SOUL_REGEN, 4800, 0)));
     public static final RegistryEntry<Potion> STRONG_SOUL_REGEN = registerPotion("strong_soul_regen",
-            new Potion("soul_regen", new StatusEffectInstance(ModStatusEffects.SOUL_REGEN, 1800, 1)));
+            new Potion("soul_regen", new StatusEffectInstance(ModStatusEffects.SOUL_REGEN, 900, 1)));
 
 
     public static final RegistryEntry<Potion> CHAINED = registerPotion("chained",

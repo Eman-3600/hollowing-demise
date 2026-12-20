@@ -309,7 +309,7 @@ public abstract class InGameHudMixin {
 
     @Unique
     private boolean adjustCorruptionBlinking(SoulComponent sc) {
-        int t = sc.isAfflicted() ? 2 : 3 + (20 - (20 * sc.getCorruption() / sc.getMaxCorruption()));
+        int t = sc.isAfflicted() ? 2 : 3 + Math.max(20 - (20 * sc.getCorruption() / sc.getMaxCorruption()), 0);
 
         return ticks/2 % t == 0;
     }
