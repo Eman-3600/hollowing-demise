@@ -89,6 +89,7 @@ public class ModItems {
     public static final Item DEMON_SCROLL = register("demon_scroll", (settings -> new AttributeAugmentItem(
             settings,
             new SoulAttribute(ModAttributes.MAX_SOUL, 5d, Operation.ADD_VALUE),
+            new SoulAttribute(ModAttributes.FOCUS_POWER, 2d, Operation.ADD_VALUE),
             new SoulAttribute(EntityAttributes.MAX_HEALTH, -6d, Operation.ADD_VALUE)
     )), new Item.Settings());
     public static final Item CRYSTAL_BALL = register("crystal_ball", (settings -> new AttributeAugmentItem(
@@ -100,7 +101,7 @@ public class ModItems {
     public static final Item GOLDEN_FOOT = register("golden_foot", settings -> new AugmentItem(settings, 2), new Item.Settings());
     public static final Item MORTICIAN_CHARM = register("mortician_charm", (settings -> new AttributeAugmentItem(
             settings,
-            new SoulAttribute(ModAttributes.MAX_SOUL, 2d, Operation.ADD_VALUE)
+            new SoulAttribute(ModAttributes.MAX_SOUL, 3d, Operation.ADD_VALUE)
     )), new Item.Settings());
     public static final Item CURSED_SKULL = register("cursed_skull", settings -> new WitherFocusAugmentItem(settings, 1), new Item.Settings());
     public static final Item MAGIC_FAN = register("magic_fan", settings -> new WindBurstAugmentItem(settings, 1), new Item.Settings());
