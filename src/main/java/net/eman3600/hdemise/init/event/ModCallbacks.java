@@ -134,7 +134,7 @@ public class ModCallbacks {
         SoulRegenCallback.EVENT.register((player, sc) -> sc.hasAugment(ModItems.DEMON_SCROLL) ? 5f : 0f);
 
         // Status Effect Soul Regen
-        SoulRegenCallback.EVENT.register((player, sc) -> player.hasStatusEffect(ModStatusEffects.SOUL_REGEN) ? (player.getStatusEffect(ModStatusEffects.SOUL_REGEN).getAmplifier() + 1) * 7.5f : 0f);
+        SoulRegenCallback.EVENT.register((player, sc) -> player.hasStatusEffect(ModStatusEffects.SOUL_REGEN) ? (player.getStatusEffect(ModStatusEffects.SOUL_REGEN).getAmplifier() + 1) * 7f : 0f);
 
         // Forbidden Fruit Regen
         RegenCallback.EVENT.register((player, sc) -> sc.hasAugment(ModItems.FORBIDDEN_FRUIT) ? .16f : 0);

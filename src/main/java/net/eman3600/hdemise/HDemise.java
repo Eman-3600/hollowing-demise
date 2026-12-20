@@ -61,13 +61,16 @@ public class HDemise implements ModInitializer {
 		CompostingChanceRegistry.INSTANCE.add(ModItems.SOULROOT_SEEDS, 0.2f);
 
 		FabricBrewingRecipeRegistryBuilder.BUILD.register(builder -> {
-			builder.registerPotionRecipe(Potions.AWKWARD, ModItems.SOULROOT_BULB, ModPotions.SOUL_REGEN);
+			builder.registerPotionRecipe(Potions.AWKWARD, ModItems.ALMARITE, ModPotions.SOUL_REGEN);
 			builder.registerPotionRecipe(ModPotions.SOUL_REGEN, Items.REDSTONE, ModPotions.LONG_SOUL_REGEN);
 			builder.registerPotionRecipe(ModPotions.SOUL_REGEN, Items.GLOWSTONE_DUST, ModPotions.STRONG_SOUL_REGEN);
 
 			builder.registerPotionRecipe(ModPotions.SOUL_REGEN, Items.FERMENTED_SPIDER_EYE, ModPotions.CHAINED);
 			builder.registerPotionRecipe(ModPotions.LONG_SOUL_REGEN, Items.FERMENTED_SPIDER_EYE, ModPotions.LONG_CHAINED);
 			builder.registerPotionRecipe(ModPotions.CHAINED, Items.REDSTONE, ModPotions.LONG_CHAINED);
+
+			builder.registerPotionRecipe(Potions.AWKWARD, ModItems.ECTOPLASM, ModPotions.SOUL_POWER);
+			builder.registerPotionRecipe(ModPotions.SOUL_POWER, Items.REDSTONE, ModPotions.LONG_SOUL_POWER);
 		});
 	}
 }

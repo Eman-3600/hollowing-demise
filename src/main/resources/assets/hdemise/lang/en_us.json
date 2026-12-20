@@ -217,6 +217,7 @@
     "effect.hdemise.blocked": "Blocked",
     "effect.hdemise.chained": "Chained Soul",
     "effect.hdemise.soul_regen": "Reclamation",
+    "effect.hdemise.soul_power": "Ghostly Intuition",
     "effect.hdemise.shield": "Shielded",
     "effect.hdemise.demon_strength": "Demon Strength",
     "effect.hdemise.fleeting_vigor": "Undying Recovery",
@@ -233,6 +234,11 @@
     "item.minecraft.splash_potion.effect.chained": "Splash Potion of Soul Binding",
     "item.minecraft.lingering_potion.effect.chained": "Lingering Potion of Soul Binding",
     "item.minecraft.tipped_arrow.effect.chained": "Arrow of Soul Binding",
+
+    "item.minecraft.potion.effect.soul_power": "Potion of Intuition",
+    "item.minecraft.splash_potion.effect.soul_power": "Splash Potion of Intuition",
+    "item.minecraft.lingering_potion.effect.soul_power": "Lingering Potion of Intuition",
+    "item.minecraft.tipped_arrow.effect.soul_power": "Arrow of Intuition",
 
 
     "attribute.hdemise.name.max_soul": "Max Essence",

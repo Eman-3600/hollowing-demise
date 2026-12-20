@@ -33,7 +33,10 @@ public class ModStatusEffects {
 
     public static final RegistryEntry<StatusEffect> CHAINED = register("chained", new ModStatusEffect(StatusEffectCategory.HARMFUL, 0x495065));
     public static final RegistryEntry<StatusEffect> BLOCKED = register("blocked", new ModStatusEffect(StatusEffectCategory.HARMFUL, 0x962300));
-    public static final RegistryEntry<StatusEffect> SOUL_REGEN = register("soul_regen", new ModStatusEffect(StatusEffectCategory.BENEFICIAL, 0x4b7d7d));
+    public static final RegistryEntry<StatusEffect> SOUL_REGEN = register("soul_regen", new ModStatusEffect(StatusEffectCategory.BENEFICIAL, 0x4b7d7d)
+            .addAttributeModifier(EntityAttributes.ATTACK_DAMAGE, Identifier.of(MODID, "effect.totem_power"), -2, EntityAttributeModifier.Operation.ADD_VALUE));
+    public static final RegistryEntry<StatusEffect> SOUL_POWER = register("soul_power", new ModStatusEffect(StatusEffectCategory.BENEFICIAL, 0x60f5fa)
+            .addAttributeModifier(ModAttributes.FOCUS_POWER, Identifier.of(MODID, "effect.soul_power"), 2, EntityAttributeModifier.Operation.ADD_VALUE));
     public static final RegistryEntry<StatusEffect> SHIELD = register("shield", new ModStatusEffect(StatusEffectCategory.BENEFICIAL, 0x5d9dfd));
 
     public static final RegistryEntry<StatusEffect> NATURES_WRATH = register("natures_wrath", new ModStatusEffect(StatusEffectCategory.BENEFICIAL, 0xec7214)

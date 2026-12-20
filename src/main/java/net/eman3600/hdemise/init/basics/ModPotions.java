@@ -26,6 +26,14 @@ public class ModPotions {
     public static final RegistryEntry<Potion> LONG_CHAINED = registerPotion("long_chained",
             new Potion("chained", new StatusEffectInstance(ModStatusEffects.CHAINED, 4800, 0)));
 
+
+
+    public static final RegistryEntry<Potion> SOUL_POWER = registerPotion("soul_power",
+            new Potion("soul_power", new StatusEffectInstance(ModStatusEffects.SOUL_POWER, 3600, 0)));
+    public static final RegistryEntry<Potion> LONG_SOUL_POWER = registerPotion("long_soul_power",
+            new Potion("soul_power", new StatusEffectInstance(ModStatusEffects.SOUL_POWER, 9600, 0)));
+
+
     private static RegistryEntry<Potion> registerPotion(String name, Potion potion) {
         return Registry.registerReference(Registries.POTION, Identifier.of(MODID, name), potion);
     }

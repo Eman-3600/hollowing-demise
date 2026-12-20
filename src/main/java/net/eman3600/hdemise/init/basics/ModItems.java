@@ -187,7 +187,6 @@ public class ModItems {
             group.add(ModItems.SOUL_BASE);
         });
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register((group) -> {
-            group.add(ModItems.ALMARITE);
             group.add(ModItems.ALMARITE_SCYTHE);
             group.add(ModItems.POLTERIUM_SCYTHE);
             group.add(ModItems.ALMARITE_FELLER);
@@ -196,7 +195,6 @@ public class ModItems {
             group.add(ModItems.WIND_STAFF);
         });
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register((group) -> {
-            group.add(ModItems.ALMARITE);
             group.add(ModItems.ALMARITE_TUNNELER);
             group.add(ModItems.POLTERIUM_TUNNELER);
             group.add(ModItems.ALMARITE_FELLER);
