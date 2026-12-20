@@ -40,10 +40,8 @@ public class ConsumableVoidCureItem extends Item {
         SoulComponent sc = SoulComponent.of(user);
 
         int amplifier = 0;
-        int previousDuration = 0;
         if (user.hasStatusEffect(ModStatusEffects.TOTEM_POWER)) {
             amplifier = user.getStatusEffect(ModStatusEffects.TOTEM_POWER).getAmplifier() + 1;
-            previousDuration = user.getStatusEffect(ModStatusEffects.TOTEM_POWER).getDuration();
         }
 
         ItemStack stack = user.getStackInHand(hand);
