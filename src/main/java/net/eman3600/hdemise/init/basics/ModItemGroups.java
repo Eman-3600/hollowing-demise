@@ -87,6 +87,7 @@ public class ModItemGroups {
             entries.add(ModItems.PRIDE_PENDANT);
             entries.add(ModItems.UNDYING_TALISMAN);
             entries.add(ModItems.WIND_STAFF);
+            entries.add(ModItems.SPIRIT_STAFF);
             entries.add(ModItems.FORM_SWITCHER);
         }).build());
     

@@ -5,6 +5,7 @@ import net.eman3600.hdemise.init.custom.ModSoulTypes;
 import net.eman3600.hdemise.init.entity.ModAttributes;
 import net.eman3600.hdemise.item.*;
 import net.eman3600.hdemise.item.augment.*;
+import net.eman3600.hdemise.item.soul_using.SpiritStaffItem;
 import net.eman3600.hdemise.item.soul_using.WindStaffItem;
 import net.eman3600.hdemise.util.ModToolMaterials;
 import net.eman3600.hdemise.util.SoulAttribute;
@@ -137,6 +138,7 @@ public class ModItems {
 
 
     public static final Item WIND_STAFF = register("wind_staff", WindStaffItem::new, new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(1).maxDamage(1250).repairable(Items.WIND_CHARGE));
+    public static final Item SPIRIT_STAFF = register("spirit_staff", SpiritStaffItem::new, new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(1).maxDamage(1475).repairable(Items.SOUL_SAND));
 
 
     public static final Item PURE_SOUL = register("pure_soul", (settings) -> new SoulItem(settings, ModSoulTypes.MORTAL), SoulItem.getDefaultSettings());
@@ -193,6 +195,7 @@ public class ModItems {
             group.add(ModItems.POLTERIUM_FELLER);
             group.add(ModItems.CROSS);
             group.add(ModItems.WIND_STAFF);
+            group.add(ModItems.SPIRIT_STAFF);
         });
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register((group) -> {
             group.add(ModItems.ALMARITE_TUNNELER);

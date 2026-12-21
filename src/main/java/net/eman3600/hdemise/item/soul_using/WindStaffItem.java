@@ -44,7 +44,7 @@ public class WindStaffItem extends WindChargeItem implements SoulCostItem {
             }
 
             world.playSound(
-                    null,
+                    user,
                     user.getX(),
                     user.getY(),
                     user.getZ(),

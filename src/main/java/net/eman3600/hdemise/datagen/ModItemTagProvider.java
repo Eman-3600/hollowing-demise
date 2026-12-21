@@ -41,7 +41,8 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.POLTERIUM_FELLER);
 
         valueLookupBuilder(ItemTags.DURABILITY_ENCHANTABLE)
-                .add(ModItems.WIND_STAFF);
+                .add(ModItems.WIND_STAFF)
+                .add(ModItems.SPIRIT_STAFF);
 
 
         valueLookupBuilder(ModTags.Items.YELLOW_AUGMENT)

@@ -81,6 +81,7 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerator.register(ModItems.POLTERIUM_FELLER, Models.HANDHELD);
 
         itemModelGenerator.register(ModItems.WIND_STAFF, Models.HANDHELD);
+        itemModelGenerator.register(ModItems.SPIRIT_STAFF, Models.HANDHELD);
 
         itemModelGenerator.register(ModItems.PURE_SOUL, Models.GENERATED);
         itemModelGenerator.register(ModItems.CRYSTAL_SOUL, Models.GENERATED);

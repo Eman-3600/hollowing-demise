@@ -301,6 +301,8 @@
 
     "death.attack.hdemise.vigor_failed": "%s ran out of time",
     "death.attack.hdemise.vigor_failed.player": "%s ran out of time whilst fighting %s",
+    "death.attack.hdemise.spirit": "%s was condemned",
+    "death.attack.hdemise.spirit.player": "%s was condemned by %s",
 
 
 
