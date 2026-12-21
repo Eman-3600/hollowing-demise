@@ -113,7 +113,7 @@ public abstract class PlayerEntityMixin extends PlayerLikeEntity implements Play
     private void hdemise$canSprintOrFly(CallbackInfoReturnable<Boolean> cir) {
         SoulComponent sc = SoulComponent.of(this);
 
-        if (sc.usesSoul() && !sc.usesHunger() && (sc.getSoul() <= SoulComponent.EXHAUSTION_THRESHOLD || sc.hasSolarSickness(true)) && !getAbilities().allowFlying) {
+        if (sc.usesSoul() && !sc.usesHunger() && (sc.hasSolarSickness(true)) && !getAbilities().allowFlying) {
             cir.setReturnValue(false);
         }
     }

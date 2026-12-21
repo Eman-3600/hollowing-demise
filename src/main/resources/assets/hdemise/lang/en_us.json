@@ -102,6 +102,8 @@
     "item.hdemise.polterium_feller.tooltip": "Both an axe and a hoe",
     "item.hdemise.wind_staff": "Windstorm Staff",
     "item.hdemise.wind_staff.tooltip": "Shoots wind charges",
+    "item.hdemise.spirit_staff": "Vengeance Staff",
+    "item.hdemise.spirit_staff.tooltip": "Shoots angry spirits",
 
     "item.hdemise.pure_soul": "Pure Soul",
     "item.hdemise.crystal_soul": "Crystal Soul",
@@ -153,6 +155,7 @@
 
 
     "entity.hdemise.villager.mortician": "Mortician",
+    "entity.hdemise.flying_spirit": "Angry Spirit",
 
 
     "itemgroup.hdemise.hdemise_group": "Hollowing Demise",

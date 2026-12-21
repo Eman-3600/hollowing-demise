@@ -108,11 +108,13 @@ public abstract class InGameHudMixin {
 
                 int fill = MathHelper.clamp(soul - j * soulPerVessel, 0, soulPerVessel);
 
-                if ((sc.getSoul() <= SoulComponent.EXHAUSTION_THRESHOLD && !sc.usesHunger()) || sc.hasSolarSickness(true)) {
+                if (sc.hasSolarSickness(true)) {
                     k += this.random.nextInt(3) - 1;
                 } else if ((sc.isFocusing() || sc.isVanishing() || sc.isJetting()) && this.random.nextInt(4) == 0) {
                     k += this.random.nextInt(3) - 1;
-                } else if (((sc.getSoulVessels() <= 3f && !sc.usesHunger()) || sc.isGhost()) && this.ticks % (int)(sc.getSoulVessels() * (sc.isGhost() ? 6 : 12) + 2) == 0) {
+                } else if (sc.isGhost() && this.ticks % (int)(sc.getSoulVessels() * 6 + 2) == 0) {
+                    k += this.random.nextInt(3) - 1;
+                } else if (sc.getSoulVessels() <= 3f && !sc.usesHunger() && !sc.isGhost() && this.ticks % (int) (Math.max(sc.getSoulVessels(), 1f) * 12 + 2) == 0) {
                     k += this.random.nextInt(3) - 1;
                 } else if (sc.getWarning() >= SoulComponent.WARNING_TICKS - 1) {
                     k += this.random.nextInt(3) - 1;
