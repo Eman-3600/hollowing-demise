@@ -110,7 +110,7 @@ public class FlyingSpiritEntity extends ProjectileEntity {
             if (!getEntityWorld().isClient()) {
                 collisionTicks++;
                 if (collisionTicks >= COLLISION_LIFETIME) {
-                    this.playSound(SoundEvents.BLOCK_FIRE_EXTINGUISH, 1.0f, 1.2f / (this.random.nextFloat() * 0.2f + 0.9f));
+                    this.playSound(SoundEvents.BLOCK_FIRE_EXTINGUISH, 2.0f, 1.2f / (this.random.nextFloat() * 0.2f + 0.9f));
                     this.discard();
                 }
             }
