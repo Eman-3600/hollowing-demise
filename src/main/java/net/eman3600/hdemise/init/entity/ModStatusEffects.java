@@ -25,7 +25,8 @@ public class ModStatusEffects {
             .addAttributeModifier(EntityAttributes.MOVEMENT_SPEED, Identifier.of(MODID, "effect.lightfoot"), .3, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE));
 
     public static final RegistryEntry<StatusEffect> DEMON_STRENGTH = register("demon_strength", new ModStatusEffect(StatusEffectCategory.BENEFICIAL, 0xd25e7f)
-            .addAttributeModifier(EntityAttributes.ATTACK_DAMAGE, Identifier.of(MODID, "effect.demon_strength"), .1, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+            .addAttributeModifier(EntityAttributes.ATTACK_DAMAGE, Identifier.of(MODID, "effect.demon_strength"), .1, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+            .addAttributeModifier(ModAttributes.SPELL_POWER, Identifier.of(MODID, "effect.demon_strength"), .1, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE));
 
     public static final RegistryEntry<StatusEffect> TOTEM_POWER = register("totem_power", new ModStatusEffect(StatusEffectCategory.BENEFICIAL, 0x9006ff)
             .addAttributeModifier(EntityAttributes.MAX_HEALTH, Identifier.of(MODID, "effect.totem_power"), 2, EntityAttributeModifier.Operation.ADD_VALUE)
