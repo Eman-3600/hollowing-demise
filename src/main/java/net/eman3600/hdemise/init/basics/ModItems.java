@@ -95,7 +95,10 @@ public class ModItems {
             settings,
             new SoulAttribute(ModAttributes.FOCUS_POWER, 2d, Operation.ADD_VALUE)
     )), new Item.Settings());
-    public static final Item RADIANT_JEWEL = register("radiant_jewel", (settings -> new RadiantFocusAugmentItem(settings, 2)), new Item.Settings());
+    public static final Item RADIANT_JEWEL = register("radiant_jewel", (settings -> new AttributeAugmentItem(
+            settings,
+            new SoulAttribute(ModAttributes.SPELL_POWER, .3d, Operation.ADD_MULTIPLIED_BASE)
+    )), new Item.Settings());
     public static final Item ESSENCE_CORE = register("essence_core", settings -> new AugmentItem(settings, 2), new Item.Settings());
     public static final Item GOLDEN_FOOT = register("golden_foot", settings -> new AugmentItem(settings, 2), new Item.Settings());
     public static final Item MORTICIAN_CHARM = register("mortician_charm", (settings -> new AttributeAugmentItem(

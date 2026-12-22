@@ -43,6 +43,7 @@ public class FlyingSpiritEntity extends ProjectileEntity {
     private static final int SLOWNESS_AMPLIFIER = 2;
     private static final double COLLISION_DRAG = .6;
     private static final int COLLISION_LIFETIME = 9;
+    private static final double LENIENCY = .4;
 
     public FlyingSpiritEntity(EntityType<? extends FlyingSpiritEntity> entityType, World world) {
         super(entityType, world);
@@ -155,7 +156,7 @@ public class FlyingSpiritEntity extends ProjectileEntity {
 
     protected Collection<EntityHitResult> collectPiercingCollisions(Vec3d from, Vec3d to) {
         return ProjectileUtil.collectPiercingCollisions(
-                this.getEntityWorld(), this, from, to, this.getBoundingBox().stretch(this.getVelocity()).expand(1.0), this::canHit, false
+                this.getEntityWorld(), this, from, to, this.getBoundingBox().expand(LENIENCY).stretch(this.getVelocity()).expand(1.0), this::canHit, false
         );
     }
 
