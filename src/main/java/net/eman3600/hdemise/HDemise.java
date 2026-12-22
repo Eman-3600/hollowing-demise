@@ -2,10 +2,7 @@ package net.eman3600.hdemise;
 
 import net.eman3600.hdemise.init.basics.*;
 import net.eman3600.hdemise.init.custom.ModSoulTypes;
-import net.eman3600.hdemise.init.entity.ModAttributes;
-import net.eman3600.hdemise.init.entity.ModBlockEntities;
-import net.eman3600.hdemise.init.entity.ModDamageTypes;
-import net.eman3600.hdemise.init.entity.ModStatusEffects;
+import net.eman3600.hdemise.init.entity.*;
 import net.eman3600.hdemise.init.event.ModCallbacks;
 import net.eman3600.hdemise.init.event.ModCriteria;
 import net.eman3600.hdemise.init.event.ModMessages;
@@ -49,6 +46,7 @@ public class HDemise implements ModInitializer {
 		ModGameRules.registerGameRules();
 		ModCriteria.registerAll();
 
+		ModEntities.registerTypes();
 		ModVillagers.registerVillagers();
 		ModTradeOffers.registerTradeOffers();
 

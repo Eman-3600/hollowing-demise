@@ -5,6 +5,7 @@
   "mixins": [
     "AbstractBlockStateMixin",
     "ConditionMixin",
+    "DamageTypesMixin",
     "DeathProtectionComponentMixin",
     "EnchantmentHelperMixin",
     "EntityMixin",

@@ -207,7 +207,8 @@ public abstract class PlayerEntityMixin extends PlayerLikeEntity implements Play
     private static void injectAttributes(CallbackInfoReturnable<DefaultAttributeContainer.Builder> info) {
         info.setReturnValue((info.getReturnValue())
                 .add(ModAttributes.MAX_SOUL, 10d)
-                .add(ModAttributes.FOCUS_POWER, 6d));
+                .add(ModAttributes.FOCUS_POWER, 6d)
+                .add(ModAttributes.SPELL_POWER, 1d));
     }
 
     @Inject(method = "canConsume", at = @At("HEAD"), cancellable = true)

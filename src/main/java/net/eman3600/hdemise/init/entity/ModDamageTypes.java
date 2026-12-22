@@ -4,6 +4,7 @@ import net.eman3600.hdemise.HDemise;
 import net.fabricmc.fabric.api.event.registry.FabricRegistry;
 import net.minecraft.entity.damage.DamageType;
 import net.minecraft.registry.*;
+import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.Identifier;
 
 import static net.eman3600.hdemise.HDemise.MODID;
@@ -11,7 +12,6 @@ import static net.eman3600.hdemise.HDemise.MODID;
 public class ModDamageTypes {
 
     public static final RegistryKey<DamageType> VIGOR_FAILED = keyOf("vigor_failed");
-    public static final RegistryKey<DamageType> SPIRIT = keyOf("spirit");
 
 
 

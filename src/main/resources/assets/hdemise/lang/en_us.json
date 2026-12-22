@@ -245,8 +245,8 @@
 
 
     "attribute.hdemise.name.max_soul": "Max Essence",
-    "attribute.hdemise.name.regen": "Healing Factor",
     "attribute.hdemise.name.focus_power": "Focus Power",
+    "attribute.hdemise.name.spell_power": "Spell Force",
 
 
     "key.hdemise.focus": "Focus (Heal)",

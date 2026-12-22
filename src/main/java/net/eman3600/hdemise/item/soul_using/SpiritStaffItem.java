@@ -1,5 +1,7 @@
 package net.eman3600.hdemise.item.soul_using;
 
+import net.eman3600.hdemise.entity.FlyingSpiritEntity;
+import net.eman3600.hdemise.init.entity.ModAttributes;
 import net.eman3600.hdemise.util.RayHelper;
 import net.minecraft.component.type.TooltipDisplayComponent;
 import net.minecraft.entity.player.PlayerEntity;
@@ -25,7 +27,8 @@ import java.util.function.Consumer;
 
 public class SpiritStaffItem extends Item implements SoulCostItem {
 
-    private static float POWER = 2f;
+    private static final float POWER = 2f;
+    public static final float DAMAGE = 6f;
 
     public SpiritStaffItem(Item.Settings settings) {
         super(settings);
@@ -38,8 +41,11 @@ public class SpiritStaffItem extends Item implements SoulCostItem {
 
         if (canAffordSoul(user, stack)) {
             if (world instanceof ServerWorld serverWorld) {
-                ProjectileEntity proj = new SmallFireballEntity(world, user, Vec3d.ZERO);
-                proj.setPosition(user.getEyePos());
+
+                float damage = (float) (DAMAGE * user.getAttributeValue(ModAttributes.SPELL_POWER));
+
+                FlyingSpiritEntity proj = new FlyingSpiritEntity(world, user, user.getEyePos());
+                proj.setDamage(damage);
                 ProjectileEntity.spawnWithVelocity(
                         (world2, shooter, s) -> proj,
                         serverWorld,
@@ -47,7 +53,7 @@ public class SpiritStaffItem extends Item implements SoulCostItem {
                         user,
                         0.0F,
                         POWER,
-                        1.0F
+                        0.0F
                 );
             }
 

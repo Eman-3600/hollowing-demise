@@ -2,8 +2,10 @@ package net.eman3600.hdemise.init.entity;
 
 import net.eman3600.hdemise.HDemise;
 import net.eman3600.hdemise.block.entity.renderer.InfusionTableBlockEntityRenderer;
+import net.eman3600.hdemise.entity.client.FlyingSpiritEntityRenderer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.minecraft.client.model.TexturedModelData;
 import net.minecraft.client.render.entity.model.EntityModelLayer;
 import net.minecraft.util.Identifier;
@@ -22,10 +24,15 @@ public class ModEntityModelLayers {
 
 
     public static final EntityModelLayer INFUSION_PEARL = register("infusion_table", "pearl");
+    public static final EntityModelLayer FLYING_SPIRIT = register("flying_spirit");
 
 
-
-    private static EntityModelLayer registerMain(String id) {
+    /**
+     * Registers the main layer of a model type
+     * @param id model's ID
+     * @return
+     */
+    private static EntityModelLayer register(String id) {
         return register(id, "main");
     }
 
@@ -46,5 +53,6 @@ public class ModEntityModelLayers {
 
         // Call registerModel here
         registerModel(INFUSION_PEARL, InfusionTableBlockEntityRenderer::getPearlTexturedModelData);
+        registerModel(FLYING_SPIRIT, FlyingSpiritEntityRenderer::getTexturedModelData);
     }
 }
