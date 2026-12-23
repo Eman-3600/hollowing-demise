@@ -58,6 +58,7 @@ public abstract class LivingEntityMixin extends Entity implements Attackable, Se
                     || effect.equals(StatusEffects.WEAKNESS)
                     || effect.equals(StatusEffects.SLOWNESS)
                     || effect.equals(StatusEffects.MINING_FATIGUE)
+                    || effect.equals(ModStatusEffects.DAZED)
             )) {
                 cir.setReturnValue(false);
                 return;

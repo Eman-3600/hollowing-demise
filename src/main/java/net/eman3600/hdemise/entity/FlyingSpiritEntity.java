@@ -132,7 +132,7 @@ public class FlyingSpiritEntity extends ProjectileEntity {
             affectedEntities.add(entity);
 
             target.damage(world, world.getDamageSources().indirectMagic(this, getOwner()), this.damage);
-            target.addStatusEffect(new StatusEffectInstance(ModStatusEffects.DAZED, DAZED_DURATION, 0), this);
+            target.addStatusEffect(new StatusEffectInstance(ModStatusEffects.DAZED, DAZED_DURATION, 0, false, false, true), this);
         }
     }
 
