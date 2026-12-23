@@ -1,0 +1,14 @@
+{
+  "type": "hdemise:infusion",
+  "base": "hdemise:radiant_jewel",
+  "ingredient": {
+    "count": 1,
+    "id": "minecraft:emerald_block"
+  },
+  "repair": false,
+  "keep_base": true,
+  "result": {
+    "count": 1,
+    "id": "hdemise:radiant_jewel"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "hdemise:infusion",
+  "base": "hdemise:stardust",
+  "ingredient": {
+    "count": 64,
+    "id": "minecraft:end_stone"
+  },
+  "repair": false,
+  "keep_base": true,
+  "result": {
+    "count": 1,
+    "id": "hdemise:stardust"
+  }
+}

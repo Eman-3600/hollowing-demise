@@ -6,12 +6,12 @@
       "entries": [
         {
           "type": "minecraft:empty",
-          "weight": 75
+          "weight": 65
         },
         {
           "type": "minecraft:item",
           "name": "hdemise:radiant_jewel",
-          "weight": 25
+          "weight": 35
         }
       ],
       "rolls": 1.0
