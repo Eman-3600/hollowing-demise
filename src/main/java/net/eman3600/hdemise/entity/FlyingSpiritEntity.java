@@ -1,6 +1,7 @@
 package net.eman3600.hdemise.entity;
 
 import net.eman3600.hdemise.init.entity.ModEntities;
+import net.eman3600.hdemise.init.entity.ModStatusEffects;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
@@ -150,7 +151,10 @@ public class FlyingSpiritEntity extends ProjectileEntity {
             affectedEntities.add(entity);
 
             target.damage(world, world.getDamageSources().indirectMagic(this, getOwner()), this.damage);
-            target.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, SLOWNESS_DURATION, SLOWNESS_AMPLIFIER, false, false, true), this);
+            target.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, SLOWNESS_DURATION, SLOWNESS_AMPLIFIER), this);
+            if (target.isPlayer()) {
+                target.addStatusEffect(new StatusEffectInstance(ModStatusEffects.CHAINED, SLOWNESS_DURATION, 0), this);
+            }
         }
     }
 
