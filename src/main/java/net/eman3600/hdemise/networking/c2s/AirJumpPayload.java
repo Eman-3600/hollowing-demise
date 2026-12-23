@@ -36,7 +36,7 @@ public record AirJumpPayload(boolean beginning) implements CustomPayload {
         SoulComponent sc = SoulComponent.of(context.player());
 
         if (sc != null && !context.player().isSpectator() && context.player().getVehicle() == null && !context.player().getAbilities().flying) {
-            sc.setJetting(sc.getSoul() > 0 && payload.beginning() && !context.player().isOnGround() && !context.player().hasStatusEffect(ModStatusEffects.CHAINED) && sc.getSoulType() == ModSoulTypes.CONSTRUCT && sc.isJetEnabled());
+            sc.setJetting(sc.getSoul() > 0 && payload.beginning() && !context.player().isOnGround() && !context.player().hasStatusEffect(ModStatusEffects.CHAINED) && !context.player().hasStatusEffect(ModStatusEffects.DAZED) && sc.getSoulType() == ModSoulTypes.CONSTRUCT && sc.isJetEnabled());
         }
     }
 }

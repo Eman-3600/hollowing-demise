@@ -37,6 +37,9 @@ public record GhostPayload(boolean beginning) implements CustomPayload {
 
         if (sc != null && !context.player().isSpectator()) {
             if (payload.beginning) {
+                if (context.player().hasStatusEffect(ModStatusEffects.DAZED)) {
+                    return;
+                }
                 if (!sc.isVanishing() && (sc.canVanish() || sc.isGhost())) {
                     sc.setVanishing(true);
                 } else if (sc.getSoulType().canVanish() && context.player().hasStatusEffect(ModStatusEffects.CHAINED) && !sc.isVanishing()) {

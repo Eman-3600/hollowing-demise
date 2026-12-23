@@ -141,7 +141,7 @@ public class ModItems {
 
 
     public static final Item WIND_STAFF = register("wind_staff", WindStaffItem::new, new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(1).maxDamage(1250).repairable(Items.WIND_CHARGE));
-    public static final Item SPIRIT_STAFF = register("spirit_staff", SpiritStaffItem::new, new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(1).maxDamage(1475).repairable(Items.SOUL_SAND));
+    public static final Item SPIRIT_STAFF = register("spirit_staff", SpiritStaffItem::new, new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(1).maxDamage(1475).repairable(Items.BLAZE_POWDER));
 
 
     public static final Item PURE_SOUL = register("pure_soul", (settings) -> new SoulItem(settings, ModSoulTypes.MORTAL), SoulItem.getDefaultSettings());

@@ -7,8 +7,6 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ProjectileDeflection;
 import net.minecraft.entity.data.DataTracker;
-import net.minecraft.entity.data.TrackedData;
-import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.projectile.ProjectileEntity;
@@ -36,8 +34,7 @@ public class FlyingSpiritEntity extends ProjectileEntity {
 
     private final List<Entity> affectedEntities = new ArrayList<>();
 
-    private static final int SLOWNESS_DURATION = 70;
-    private static final int SLOWNESS_AMPLIFIER = 2;
+    private static final int DAZED_DURATION = 70;
     private static final double COLLISION_DRAG = .6;
     private static final int COLLISION_LIFETIME = 9;
     private static final double LENIENCY = .4;
@@ -135,7 +132,7 @@ public class FlyingSpiritEntity extends ProjectileEntity {
             affectedEntities.add(entity);
 
             target.damage(world, world.getDamageSources().indirectMagic(this, getOwner()), this.damage);
-            target.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, SLOWNESS_DURATION, SLOWNESS_AMPLIFIER), this);
+            target.addStatusEffect(new StatusEffectInstance(ModStatusEffects.DAZED, DAZED_DURATION, 0), this);
         }
     }
 
