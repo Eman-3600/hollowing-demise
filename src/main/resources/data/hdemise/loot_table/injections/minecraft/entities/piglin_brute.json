@@ -5,13 +5,18 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "minecraft:empty",
-          "weight": 70
-        },
-        {
           "type": "minecraft:item",
           "name": "hdemise:brute_gauntlet",
-          "weight": 30
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "minecraft:random_chance_with_enchanted_bonus",
+              "unenchanted_chance": 0.3,
+              "enchanted_chance": 0.05,
+              "enchantment": "minecraft:looting"
+            }
+          ],
+          "functions": []
         }
       ],
       "rolls": 1.0

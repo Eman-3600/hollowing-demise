@@ -120,6 +120,7 @@ public class ModItems {
     ), new Item.Settings());
     public static final Item PRIDE_PENDANT = register("pride_pendant", settings -> new AugmentItem(settings, 1), new Item.Settings());
     public static final Item UNDYING_TALISMAN = register("undying_talisman", settings -> new AugmentItem(settings, 2), new Item.Settings().fireproof());
+    public static final Item FROSTED_TOOTH = register("frosted_tooth", settings -> new AugmentItem(settings, 1), new Item.Settings());
 
 
     public static final Item ALMARITE_SCYTHE = register("almarite_scythe", Item::new, new Item.Settings().sword(ModToolMaterials.ALMARITE, 3.5F, -3F)

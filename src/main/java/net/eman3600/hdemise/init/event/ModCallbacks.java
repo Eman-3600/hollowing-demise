@@ -38,6 +38,8 @@ import static net.eman3600.hdemise.HDemise.MODID;
 
 public class ModCallbacks {
 
+    private static final int FROST_TOOTH_TICKS = 50;
+
     public static void registerCallbacks() {
         LOGGER.info("Registering Callbacks for " + MODID);
 
@@ -67,6 +69,19 @@ public class ModCallbacks {
             sc.setJetting(false);
             sc.updateAbilities(true);
         });
+
+        ServerLivingEntityEvents.AFTER_DAMAGE.register(((entity, source, baseDamageTaken, damageTaken, blocked) -> {
+            if (source.isIn(DamageTypeTags.IS_PLAYER_ATTACK) && source.isDirect() && source.getAttacker() instanceof PlayerEntity player) {
+                SoulComponent sc = SoulComponent.of(player);
+
+                if (sc.hasAugment(ModItems.FROSTED_TOOTH)) {
+                    if (entity.canFreeze()) {
+                        entity.setFrozenTicks(Math.min(entity.getMinFreezeDamageTicks() * 2, entity.getFrozenTicks() + (FROST_TOOTH_TICKS * 2)));
+                    }
+                    entity.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, Math.max(entity.getFrozenTicks()/2, FROST_TOOTH_TICKS), 0), player);
+                }
+            }
+        }));
 
         ServerLivingEntityEvents.ALLOW_DEATH.register(((entity, source, damageAmount) -> {
             if (entity instanceof PlayerEntity player && !source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY)) {

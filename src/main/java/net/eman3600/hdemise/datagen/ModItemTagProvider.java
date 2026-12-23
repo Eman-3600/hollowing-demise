@@ -75,7 +75,8 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.METRONOME)
                 .add(ModItems.FORBIDDEN_FRUIT)
                 .add(ModItems.PRIDE_PENDANT)
-                .add(ModItems.UNDYING_TALISMAN);
+                .add(ModItems.UNDYING_TALISMAN)
+                .add(ModItems.FROSTED_TOOTH);
 
         valueLookupBuilder(ModTags.Items.WILD_AUGMENT)
                 .addTag(ModTags.Items.YELLOW_AUGMENT)

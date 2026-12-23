@@ -72,6 +72,7 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerator.register(ModItems.FORBIDDEN_FRUIT, Models.GENERATED);
         itemModelGenerator.register(ModItems.PRIDE_PENDANT, Models.GENERATED);
         itemModelGenerator.register(ModItems.UNDYING_TALISMAN, Models.GENERATED);
+        itemModelGenerator.register(ModItems.FROSTED_TOOTH, Models.GENERATED);
 
         itemModelGenerator.register(ModItems.ALMARITE_SCYTHE, Models.HANDHELD);
         itemModelGenerator.register(ModItems.ALMARITE_TUNNELER, Models.HANDHELD);

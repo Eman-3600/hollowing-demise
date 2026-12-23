@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hdemise:frosted_tooth",
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "minecraft:random_chance_with_enchanted_bonus",
+              "unenchanted_chance": 0.04,
+              "enchanted_chance": 0.02,
+              "enchantment": "minecraft:looting"
+            }
+          ],
+          "functions": []
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}
