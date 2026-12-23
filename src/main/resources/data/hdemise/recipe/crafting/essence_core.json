@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:heart_of_the_sea",
+    "X": "minecraft:lapis_lazuli",
+    "D": "minecraft:diamond"
+  },
+  "pattern": [
+    "DXD",
+    "X#X",
+    "DXD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "hdemise:essence_core"
+  }
+}

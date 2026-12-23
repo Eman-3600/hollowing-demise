@@ -30,16 +30,12 @@ import java.util.*;
 
 public class FlyingSpiritEntity extends ProjectileEntity {
 
-    private static final TrackedData<Boolean> BOUND = DataTracker.registerData(FlyingSpiritEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
-
-    private Vec3d initialPos = Vec3d.ZERO;
     private float damage = 6f;
     private boolean collided = false;
     private int collisionTicks = 0;
 
-    private List<Entity> affectedEntities = new ArrayList<>();
+    private final List<Entity> affectedEntities = new ArrayList<>();
 
-    private static final double MAX_DISTANCE = 128d;
     private static final int SLOWNESS_DURATION = 70;
     private static final int SLOWNESS_AMPLIFIER = 2;
     private static final double COLLISION_DRAG = .6;
@@ -54,27 +50,15 @@ public class FlyingSpiritEntity extends ProjectileEntity {
         this(ModEntities.FLYING_SPIRIT, world);
         this.setOwner(owner);
         this.setPosition(pos.add(0, -.375, 0));
-
-        this.initialPos = pos;
-        this.setBound(true);
-    }
-
-
-    @Override
-    protected void initDataTracker(DataTracker.Builder builder) {
-        builder.add(BOUND, false);
-    }
-
-    public boolean isBound() {
-        return dataTracker.get(BOUND);
-    }
-
-    public void setBound(boolean bound) {
-        dataTracker.set(BOUND, bound);
     }
 
     public void setDamage(float damage) {
         this.damage = damage;
+    }
+
+    @Override
+    protected void initDataTracker(DataTracker.Builder builder) {
+
     }
 
     @Override
@@ -129,7 +113,7 @@ public class FlyingSpiritEntity extends ProjectileEntity {
             }
         }
 
-        if (isAlive() && !getEntityWorld().isClient() && isBound() && getEntityPos().squaredDistanceTo(initialPos) >= MAX_DISTANCE * MAX_DISTANCE) {
+        if (isAlive() && !getEntityWorld().isClient() && (!this.getEntityWorld().isChunkLoaded(this.getBlockPos()) || (this.getOwner() != null && this.getOwner().isRemoved()))) {
             discard();
         }
     }
@@ -206,21 +190,12 @@ public class FlyingSpiritEntity extends ProjectileEntity {
     protected void writeCustomData(WriteView view) {
         super.writeCustomData(view);
 
-        view.putDouble("InitX", initialPos.x);
-        view.putDouble("InitY", initialPos.y);
-        view.putDouble("InitZ", initialPos.z);
-
         view.putFloat("damage", this.damage);
     }
 
     @Override
     protected void readCustomData(ReadView view) {
         super.readCustomData(view);
-
-        initialPos = new Vec3d(
-                view.getDouble("InitX", 0),
-                view.getDouble("InitY", 0),
-                view.getDouble("InitZ", 0));
 
         this.damage = view.getFloat("damage", 6f);
     }
