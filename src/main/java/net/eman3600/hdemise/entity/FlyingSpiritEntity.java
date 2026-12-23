@@ -40,7 +40,7 @@ public class FlyingSpiritEntity extends ProjectileEntity {
     private List<Entity> affectedEntities = new ArrayList<>();
 
     private static final double MAX_DISTANCE = 128d;
-    private static final int SLOWNESS_DURATION = 60;
+    private static final int SLOWNESS_DURATION = 70;
     private static final int SLOWNESS_AMPLIFIER = 2;
     private static final double COLLISION_DRAG = .6;
     private static final int COLLISION_LIFETIME = 9;
