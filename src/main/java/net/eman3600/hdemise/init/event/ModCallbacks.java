@@ -38,7 +38,7 @@ import static net.eman3600.hdemise.HDemise.MODID;
 
 public class ModCallbacks {
 
-    private static final int FROST_TOOTH_TICKS = 50;
+    private static final int FROST_TOOTH_TICKS = 40;
 
     public static void registerCallbacks() {
         LOGGER.info("Registering Callbacks for " + MODID);
@@ -75,10 +75,12 @@ public class ModCallbacks {
                 SoulComponent sc = SoulComponent.of(player);
 
                 if (sc.hasAugment(ModItems.FROSTED_TOOTH)) {
-                    if (entity.canFreeze()) {
-                        entity.setFrozenTicks(Math.min(entity.getMinFreezeDamageTicks() * 2, entity.getFrozenTicks() + (FROST_TOOTH_TICKS * 2)));
-                    }
-                    entity.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, Math.max(entity.getFrozenTicks()/2, FROST_TOOTH_TICKS), 0), player);
+                    entity.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, FROST_TOOTH_TICKS, 0), player);
+                    entity.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, FROST_TOOTH_TICKS, 1), player);
+
+//                    if (entity.canFreeze()) {
+//                        entity.setFrozenTicks(entity.getMinFreezeDamageTicks() - 1);
+//                    }
                 }
             }
         }));
@@ -152,6 +154,6 @@ public class ModCallbacks {
         SoulRegenCallback.EVENT.register((player, sc) -> player.hasStatusEffect(ModStatusEffects.SOUL_REGEN) ? (player.getStatusEffect(ModStatusEffects.SOUL_REGEN).getAmplifier() + 1) * 7f : 0f);
 
         // Forbidden Fruit Regen
-        RegenCallback.EVENT.register((player, sc) -> sc.hasAugment(ModItems.FORBIDDEN_FRUIT) ? .16f : 0);
+        RegenCallback.EVENT.register((player, sc) -> sc.hasAugment(ModItems.FORBIDDEN_FRUIT) ? .21f : 0);
     }
 }
