@@ -21,12 +21,6 @@ public class ModPotions {
             new Potion("soul_regen", new StatusEffectInstance(ModStatusEffects.SOUL_REGEN, 900, 1)));
 
 
-    public static final RegistryEntry<Potion> CHAINED = registerPotion("chained",
-            new Potion("chained", new StatusEffectInstance(ModStatusEffects.CHAINED, 900, 0)));
-    public static final RegistryEntry<Potion> LONG_CHAINED = registerPotion("long_chained",
-            new Potion("chained", new StatusEffectInstance(ModStatusEffects.CHAINED, 1800, 0)));
-
-
 
     public static final RegistryEntry<Potion> SOUL_POWER = registerPotion("soul_power",
             new Potion("soul_power", new StatusEffectInstance(ModStatusEffects.SOUL_POWER, 3600, 0)));

@@ -59,6 +59,8 @@ public class ModCallbacks {
                     item.onRespawn(newPlayer, stack, alive);
                 }
             });
+
+            newPlayer.setHealth(newPlayer.getMaxHealth());
         });
 
         ServerPlayConnectionEvents.INIT.register((handler, server) -> {
