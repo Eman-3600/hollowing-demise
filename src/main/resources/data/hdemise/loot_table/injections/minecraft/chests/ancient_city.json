@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:empty",
-          "weight": 55
+          "weight": 45
         },
         {
           "type": "minecraft:item",
@@ -22,7 +22,7 @@
             }
           ],
           "name": "hdemise:soulroot_seeds",
-          "weight": 25
+          "weight": 35
         },
         {
           "type": "minecraft:item",

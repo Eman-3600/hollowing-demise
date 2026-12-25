@@ -21,7 +21,7 @@
       "entries": [
         {
           "type": "minecraft:empty",
-          "weight": 90
+          "weight": 80
         },
         {
           "type": "minecraft:item",
@@ -37,7 +37,7 @@
             }
           ],
           "name": "hdemise:soulroot_seeds",
-          "weight": 10
+          "weight": 20
         }
       ],
       "rolls": 1.0

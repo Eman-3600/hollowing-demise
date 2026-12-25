@@ -1,0 +1,14 @@
+{
+  "type": "hdemise:infusion",
+  "base": "hdemise:golden_foot",
+  "ingredient": {
+    "count": 8,
+    "id": "minecraft:gold_ingot"
+  },
+  "repair": false,
+  "keep_base": true,
+  "result": {
+    "count": 1,
+    "id": "hdemise:golden_foot"
+  }
+}
