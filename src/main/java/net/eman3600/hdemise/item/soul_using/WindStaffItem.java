@@ -1,5 +1,6 @@
 package net.eman3600.hdemise.item.soul_using;
 
+import net.eman3600.hdemise.init.entity.ModAttributes;
 import net.minecraft.component.type.TooltipDisplayComponent;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.ProjectileEntity;
@@ -38,7 +39,7 @@ public class WindStaffItem extends WindChargeItem implements SoulCostItem {
                         stack,
                         user,
                         0.0F,
-                        POWER,
+                        POWER * (float) user.getAttributeValue(ModAttributes.SPELL_POWER),
                         1.0F
                 );
             }

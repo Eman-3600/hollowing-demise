@@ -35,9 +35,9 @@ public class FlyingSpiritEntity extends ProjectileEntity {
     private final List<Entity> affectedEntities = new ArrayList<>();
 
     private static final int DAZED_DURATION = 70;
-    private static final double COLLISION_DRAG = .6;
+    private static final double COLLISION_DRAG = .5;
     private static final int COLLISION_LIFETIME = 9;
-    private static final double LENIENCY = .4;
+    private static final double LENIENCY = .5;
 
     public FlyingSpiritEntity(EntityType<? extends FlyingSpiritEntity> entityType, World world) {
         super(entityType, world);

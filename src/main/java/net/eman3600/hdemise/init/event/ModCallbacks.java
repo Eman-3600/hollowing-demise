@@ -38,7 +38,8 @@ import static net.eman3600.hdemise.HDemise.MODID;
 
 public class ModCallbacks {
 
-    private static final int FROST_TOOTH_TICKS = 40;
+    private static final int FROST_TOOTH_TICKS = 48;
+    private static final int FROST_TOOTH_PLAYER_TICKS = 25;
 
     public static void registerCallbacks() {
         LOGGER.info("Registering Callbacks for " + MODID);
@@ -77,8 +78,9 @@ public class ModCallbacks {
                 SoulComponent sc = SoulComponent.of(player);
 
                 if (sc.hasAugment(ModItems.FROSTED_TOOTH)) {
-                    entity.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, FROST_TOOTH_TICKS, 0), player);
-                    entity.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, FROST_TOOTH_TICKS, 1), player);
+                    int duration = entity.isPlayer() ? FROST_TOOTH_PLAYER_TICKS : FROST_TOOTH_TICKS;
+                    entity.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, duration, 0), player);
+                    entity.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, duration, 1), player);
 
 //                    if (entity.canFreeze()) {
 //                        entity.setFrozenTicks(entity.getMinFreezeDamageTicks() - 1);

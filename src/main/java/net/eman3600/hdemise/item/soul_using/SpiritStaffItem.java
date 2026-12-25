@@ -27,7 +27,7 @@ import java.util.function.Consumer;
 
 public class SpiritStaffItem extends Item implements SoulCostItem {
 
-    private static final float POWER = 2f;
+    private static final float POWER = 2.5f;
     public static final float DAMAGE = 6f;
 
     public SpiritStaffItem(Item.Settings settings) {
