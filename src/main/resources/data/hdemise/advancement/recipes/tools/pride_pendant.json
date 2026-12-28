@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_powder": {
+    "has_bulb": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:blaze_powder"
+            "items": "hdemise:soulroot_bulb"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_powder"
+      "has_bulb"
     ]
   ],
   "rewards": {

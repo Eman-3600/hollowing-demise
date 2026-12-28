@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": "minecraft:gold_ingot",
-    "X": "minecraft:string",
+    "#": "hdemise:soulroot_bulb",
+    "X": "minecraft:gold_ingot",
     "B": "minecraft:blaze_powder"
   },
   "pattern": [
-    " X ",
-    "XBX",
-    " # "
+    "BXB",
+    "X#X",
+    "BXB"
   ],
   "result": {
     "count": 1,

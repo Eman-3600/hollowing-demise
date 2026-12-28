@@ -1,12 +1,11 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "group": "golden_flower",
   "key": {
     "#": "minecraft:sunflower",
     "X": "minecraft:gold_ingot",
     "A": "minecraft:gold_nugget",
-    "B": "minecraft:blaze_powder"
+    "B": "minecraft:ghast_tear"
   },
   "pattern": [
     "AXA",
