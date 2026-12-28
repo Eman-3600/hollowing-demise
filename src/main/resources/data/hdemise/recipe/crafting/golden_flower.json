@@ -1,16 +1,10 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "key": {
-    "#": "minecraft:sunflower",
-    "X": "minecraft:gold_ingot",
-    "A": "minecraft:gold_nugget",
-    "B": "minecraft:ghast_tear"
-  },
-  "pattern": [
-    "AXA",
-    "B#B",
-    "AXA"
+  "ingredients": [
+    "minecraft:sunflower",
+    "minecraft:gold_ingot",
+    "minecraft:ghast_tear"
   ],
   "result": {
     "count": 1,

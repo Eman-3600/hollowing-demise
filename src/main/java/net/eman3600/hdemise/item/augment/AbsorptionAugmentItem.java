@@ -5,7 +5,10 @@ import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 
-public class AbsorptionAugmentItem extends AugmentItem implements TopUpAugment {
+public class AbsorptionAugmentItem extends AugmentItem implements FocusAugment {
+
+    private static final int ABSORPTION_DURATION = 600;
+
     public AbsorptionAugmentItem(Settings settings) {
         super(settings);
     }
@@ -14,15 +17,22 @@ public class AbsorptionAugmentItem extends AugmentItem implements TopUpAugment {
         super(settings, tooltipLines);
     }
 
-    @Override
-    public void onTopUp(PlayerEntity player, ItemStack stack) {
-        player.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, -1, 3, true, true));
-    }
+
+
+//    @Override
+//    public void onTopUp(PlayerEntity player, ItemStack stack) {
+//        player.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, -1, 3, true, true));
+//    }
 
     @Override
     public void onRemove(PlayerEntity player, ItemStack stack) {
         super.onRemove(player, stack);
 
         player.removeStatusEffect(StatusEffects.ABSORPTION);
+    }
+
+    @Override
+    public void onFocus(PlayerEntity player, ItemStack stack, float focusPower) {
+        player.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, ABSORPTION_DURATION, 0, true, true));
     }
 }
