@@ -538,6 +538,7 @@ public class SoulComponent implements AutoSyncedComponent, ServerTickingComponen
             lungeCooldown = LUNGE_COOLDOWN_TICKS;
             lungeGravity = player.getFinalGravity() * 1.5;
             player.setOnGround(false);
+            player.addExhaustion(4f);
             // ModStatusEffect.reduceDuration(player, ModStatusEffects.RAGE, ModStatusEffect.RAGE_REDUCTION_ON_LUNGE);
             markDirty();
 

@@ -7,7 +7,7 @@ import net.minecraft.item.ItemStack;
 
 public class AbsorptionAugmentItem extends AugmentItem implements FocusAugment {
 
-    private static final int ABSORPTION_DURATION = 600;
+    private static final int ABSORPTION_DURATION = 100;
 
     public AbsorptionAugmentItem(Settings settings) {
         super(settings);
@@ -33,6 +33,6 @@ public class AbsorptionAugmentItem extends AugmentItem implements FocusAugment {
 
     @Override
     public void onFocus(PlayerEntity player, ItemStack stack, float focusPower) {
-        player.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, ABSORPTION_DURATION, 0, true, true));
+        player.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, (int)(ABSORPTION_DURATION * focusPower), 0, true, true));
     }
 }
