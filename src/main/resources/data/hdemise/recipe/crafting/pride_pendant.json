@@ -3,13 +3,13 @@
   "category": "misc",
   "key": {
     "#": "hdemise:soulroot_bulb",
-    "X": "minecraft:gold_ingot",
+    "X": "minecraft:string",
     "B": "minecraft:blaze_powder"
   },
   "pattern": [
-    "BXB",
-    "X#X",
-    "BXB"
+    " # ",
+    "#B#",
+    " X "
   ],
   "result": {
     "count": 1,
