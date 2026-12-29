@@ -1,0 +1,14 @@
+{
+  "type": "hdemise:infusion",
+  "base": "hdemise:metronome",
+  "ingredient": {
+    "count": 2,
+    "id": "minecraft:echo_shard"
+  },
+  "repair": false,
+  "keep_base": true,
+  "result": {
+    "count": 1,
+    "id": "hdemise:metronome"
+  }
+}

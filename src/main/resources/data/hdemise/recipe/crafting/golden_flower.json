@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:sunflower",
+    "minecraft:gold_ingot",
+    "minecraft:magma_cream"
+  ],
+  "result": {
+    "count": 1,
+    "id": "hdemise:golden_flower"
+  }
+}

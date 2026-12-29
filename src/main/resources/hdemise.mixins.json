@@ -5,10 +5,19 @@
   "mixins": [
     "AbstractBlockStateMixin",
     "ConditionMixin",
+    "DamageTypesMixin",
+    "DeathProtectionComponentMixin",
+    "EnchantmentHelperMixin",
+    "EntityMixin",
     "HungerManagerMixin",
+    "ItemStackMixin",
     "LivingEntityMixin",
+    "LootTableMixin",
     "PlayerEntityMixin",
+    "ReloadableRegistriesMixin",
+    "server.ServerPlayerEntityMixin",
     "server.ServerPlayerInteractionManagerMixin",
+    "server.ServerPlayNetworkHandlerMixin",
     "server.ServerWorldMixin"
   ],
   "injectors": {
@@ -18,9 +27,12 @@
     "requireAnnotations": true
   },
   "client": [
+    "client.BarMixin",
     "client.ClientPlayerEntityMixin",
     "client.ClientPlayerInteractionManagerMixin",
     "client.ClientPlayNetworkHandlerMixin",
+    "client.EntityModelsMixin",
+    "client.GameRendererMixin",
     "client.HeldItemRendererMixin",
     "client.InGameHudMixin",
     "client.LivingEntityRendererMixin",

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": "hdemise:soulroot_bulb",
+    "#": "minecraft:string",
+    "B": "minecraft:blaze_powder"
+  },
+  "pattern": [
+    " # ",
+    "#B#",
+    " X "
+  ],
+  "result": {
+    "count": 1,
+    "id": "hdemise:pride_pendant"
+  }
+}

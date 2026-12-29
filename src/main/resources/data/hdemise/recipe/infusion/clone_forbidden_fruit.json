@@ -1,0 +1,14 @@
+{
+  "type": "hdemise:infusion",
+  "base": "hdemise:forbidden_fruit",
+  "ingredient": {
+    "count": 1,
+    "id": "minecraft:golden_apple"
+  },
+  "repair": false,
+  "keep_base": true,
+  "result": {
+    "count": 1,
+    "id": "hdemise:forbidden_fruit"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "hdemise:soul_base",
+    "X": "minecraft:amethyst_shard",
+    "B": "minecraft:amethyst_block"
+  },
+  "pattern": [
+    "XBX",
+    "B#B",
+    "XBX"
+  ],
+  "result": {
+    "count": 1,
+    "id": "hdemise:crystal_soul"
+  }
+}

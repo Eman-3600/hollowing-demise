@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:slime_ball",
+    "X": "minecraft:honey_bottle"
+  },
+  "pattern": [
+    "#X#",
+    " # ",
+    " # "
+  ],
+  "result": {
+    "count": 1,
+    "id": "hdemise:sticky_hand"
+  }
+}

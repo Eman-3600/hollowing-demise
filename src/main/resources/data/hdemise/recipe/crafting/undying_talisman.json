@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:totem_of_undying",
+    "X": "minecraft:honeycomb",
+    "P": "hdemise:polterium_ingot",
+    "G": "minecraft:ghast_tear",
+    "W": "minecraft:pale_oak_planks"
+  },
+  "pattern": [
+    "WGW",
+    "X#X",
+    "WPW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "hdemise:undying_talisman"
+  }
+}
