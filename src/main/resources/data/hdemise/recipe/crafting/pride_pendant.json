@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": "hdemise:soulroot_bulb",
-    "X": "minecraft:string",
+    "X": "hdemise:soulroot_bulb",
+    "#": "minecraft:string",
     "B": "minecraft:blaze_powder"
   },
   "pattern": [
