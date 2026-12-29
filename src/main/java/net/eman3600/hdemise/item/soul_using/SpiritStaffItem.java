@@ -57,8 +57,8 @@ public class SpiritStaffItem extends Item implements SoulCostItem {
                 );
             }
 
-            Vec3d kickback = RayHelper.rayZVector(user.getYaw(), user.getPitch()).multiply(-.2d);
-            user.addVelocity(kickback);
+//            Vec3d kickback = RayHelper.rayZVector(user.getYaw(), user.getPitch()).multiply(-.2d);
+//            user.addVelocity(kickback);
 
             world.playSound(
                     user,
