@@ -143,7 +143,9 @@ public class FlyingSpiritEntity extends ProjectileEntity {
     }
 
     private void applyCollision(BlockHitResult blockHitResult) {
-        while (this.isAlive()) {
+        // Safety limit
+        int i = 0;
+        while (this.isAlive() && i++ < 100) {
             Vec3d vec3d = this.getEntityPos();
             ArrayList<EntityHitResult> arrayList = new ArrayList<>(this.collectPiercingCollisions(vec3d, blockHitResult.getPos()));
             arrayList.sort(Comparator.comparingDouble(entityHitResultx -> vec3d.squaredDistanceTo(entityHitResultx.getEntity().getEntityPos())));

@@ -6,6 +6,8 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.client.gui.screen.dialog.InputControlHandlers;
+import net.minecraft.client.option.GameOptions;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.packet.CustomPayload;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -46,7 +48,7 @@ public record TutorialPayload(String key) implements CustomPayload {
     @Environment(EnvType.CLIENT)
     public static void receive(TutorialPayload payload, ClientPlayNetworking.Context context) {
         if (context.client().world != null) {
-            Text text = Text.translatable(payload.key(), KeyInputHandler.focusKey.getBoundKeyLocalizedText(), KeyInputHandler.ghostKey.getBoundKeyLocalizedText());
+            Text text = Text.translatable(payload.key(), KeyInputHandler.focusKey.getBoundKeyLocalizedText(), KeyInputHandler.ghostKey.getBoundKeyLocalizedText(), context.client().options.jumpKey.getBoundKeyLocalizedText());
             context.client().inGameHud.setOverlayMessage(text, false);
             context.client().getNarratorManager().narrateSystemImmediately(text);
         }

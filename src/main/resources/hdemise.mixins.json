@@ -17,6 +17,7 @@
     "ReloadableRegistriesMixin",
     "server.ServerPlayerEntityMixin",
     "server.ServerPlayerInteractionManagerMixin",
+    "server.ServerPlayNetworkHandlerMixin",
     "server.ServerWorldMixin"
   ],
   "injectors": {

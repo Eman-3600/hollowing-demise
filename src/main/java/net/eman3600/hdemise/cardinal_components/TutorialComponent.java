@@ -22,6 +22,7 @@ public class TutorialComponent implements AutoSyncedComponent, ServerTickingComp
     private static final int TUTORIAL_REPEAT_INTERVAL = 400;
 
     public static final String VANISH_TUTORIAL = "tutorial.hdemise.ghost.vanish";
+    public static final String FLIGHT_TUTORIAL = "tutorial.hdemise.ghost.flight";
     public static final String MATERIALIZE_TUTORIAL = "tutorial.hdemise.ghost.materialize";
     public static final String FOCUS_TUTORIAL = "tutorial.hdemise.focus";
     public static final String LUNGE_TUTORIAL = "tutorial.hdemise.lunge";
@@ -74,18 +75,23 @@ public class TutorialComponent implements AutoSyncedComponent, ServerTickingComp
     public List<String> getAvailableTutorials() {
         ArrayList<String> tutorials = new ArrayList<>();
 
-        SoulComponent sc = SoulComponent.of(player);
-        if (sc.getSoulType().hasHealingFocus()) {
-            if (sc.getSoul() >= sc.getFocusRequirement() && player.getHealth() <= player.getMaxHealth()/2) {
-                tutorials.add(FOCUS_TUTORIAL);
+        if (!player.isCreative() && !player.isSpectator()) {
+
+            SoulComponent sc = SoulComponent.of(player);
+            if (sc.getSoulType().hasHealingFocus()) {
+                if (sc.getSoul() >= sc.getFocusRequirement() && player.getHealth() <= player.getMaxHealth() / 2) {
+                    tutorials.add(FOCUS_TUTORIAL);
+                }
             }
-        }
-        if (sc.isGhost()) {
-            tutorials.add(MATERIALIZE_TUTORIAL);
-        } else if (sc.isSoulless() && player.getEntityWorld().isDay() && sc.getSoul() >= 160) {
-            tutorials.add(VANISH_TUTORIAL);
-        } else if (sc.getSoulType() == ModSoulTypes.CONSTRUCT) {
-            tutorials.add(JETPACK_TUTORIAL);
+            if (sc.isGhost()) {
+                if (!player.getAbilities().flying)
+                    tutorials.add(FLIGHT_TUTORIAL);
+                tutorials.add(MATERIALIZE_TUTORIAL);
+            } else if (sc.isSoulless() && player.getEntityWorld().isDay() && sc.getSoul() >= SoulComponent.SOUL_PER_VESSEL) {
+                tutorials.add(VANISH_TUTORIAL);
+            } else if (sc.getSoulType() == ModSoulTypes.CONSTRUCT) {
+                tutorials.add(JETPACK_TUTORIAL);
+            }
         }
 
         return tutorials;
@@ -121,7 +127,8 @@ public class TutorialComponent implements AutoSyncedComponent, ServerTickingComp
         completedTutorials.add(tutorial);
 
         if (currentTutorial.equals(tutorial)) {
-            updateTutorials();
+            tutorialCheckTicks = 0;
+            startTutorial("");
         }
 
         markDirty();
