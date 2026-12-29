@@ -24,12 +24,12 @@ public class AbsorptionAugmentItem extends AugmentItem implements FocusAugment {
 //        player.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, -1, 3, true, true));
 //    }
 
-    @Override
-    public void onRemove(PlayerEntity player, ItemStack stack) {
-        super.onRemove(player, stack);
-
-        player.removeStatusEffect(StatusEffects.ABSORPTION);
-    }
+//    @Override
+//    public void onRemove(PlayerEntity player, ItemStack stack) {
+//        super.onRemove(player, stack);
+//
+//        player.removeStatusEffect(StatusEffects.ABSORPTION);
+//    }
 
     @Override
     public void onFocus(PlayerEntity player, ItemStack stack, float focusPower) {

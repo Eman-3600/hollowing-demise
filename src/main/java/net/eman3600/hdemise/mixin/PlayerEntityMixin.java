@@ -8,6 +8,7 @@ import net.eman3600.hdemise.init.basics.ModTags;
 import net.eman3600.hdemise.init.custom.ModSoulTypes;
 import net.eman3600.hdemise.init.entity.ModAttributes;
 import net.eman3600.hdemise.init.entity.ModStatusEffects;
+import net.eman3600.hdemise.item.augment.PostHitAugment;
 import net.eman3600.hdemise.mixin_interfaces.PlayerEntityAccess;
 import net.eman3600.hdemise.mob_effects.ModStatusEffect;
 import net.minecraft.block.BlockState;
@@ -37,6 +38,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
 @Mixin(PlayerEntity.class)
 public abstract class PlayerEntityMixin extends PlayerLikeEntity implements PlayerEntityAccess {
@@ -169,6 +171,17 @@ public abstract class PlayerEntityMixin extends PlayerLikeEntity implements Play
         }
 
         TutorialComponent.updateTutorials((PlayerEntity) (Object) this);
+    }
+
+    @Inject(method = "onTargetDamaged", at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;postHit(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/entity/LivingEntity;)Z"), locals = LocalCapture.CAPTURE_FAILHARD)
+    private void hdemise$onTargetDamaged(Entity target, ItemStack stack, DamageSource damageSource, boolean runEnchantmentEffects, CallbackInfo ci, Entity entity, boolean bl, ServerWorld serverWorld, LivingEntity livingEntity) {
+        SoulComponent sc = SoulComponent.of(this);
+
+        sc.forEachAugment((augment, player) -> {
+            if (augment.getItem() instanceof PostHitAugment item) {
+                item.postHit(player, livingEntity, augment);
+            }
+        });
     }
 
     @Inject(method = "isImmobile", at = @At("HEAD"), cancellable = true)
