@@ -104,8 +104,8 @@
     "item.hdemise.polterium_feller.tooltip": "Both an axe and a hoe",
     "item.hdemise.wind_staff": "Windstorm Staff",
     "item.hdemise.wind_staff.tooltip": "Shoots wind charges",
-    "item.hdemise.spirit_staff": "Vengeance Staff",
-    "item.hdemise.spirit_staff.tooltip": "Shoots angry spirits",
+    "item.hdemise.spirit_staff": "Wispfire Staff",
+    "item.hdemise.spirit_staff.tooltip": "Fires angry spirits",
 
     "item.hdemise.pure_soul": "Pure Soul",
     "item.hdemise.crystal_soul": "Crystal Soul",
@@ -305,8 +305,8 @@
 
     "death.attack.hdemise.vigor_failed": "%s ran out of time",
     "death.attack.hdemise.vigor_failed.player": "%s ran out of time whilst fighting %s",
-    "death.attack.hdemise.spirit": "%1$s was blasted by %2$s's flying spirit",
-    "death.attack.hdemise.spirit.item": "%1$s was blasted by %2$s's flying spirit",
+    "death.attack.hdemise.spirit": "%1$s was wisped away by %2$s",
+    "death.attack.hdemise.spirit.item": "%1$s was wisped away by %2$s",
 
 
 

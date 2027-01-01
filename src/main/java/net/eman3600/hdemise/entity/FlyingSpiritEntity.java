@@ -135,6 +135,9 @@ public class FlyingSpiritEntity extends ProjectileEntity {
 
             target.damage(world, ModDamageTypeProvider.create(world, ModDamageTypes.SPIRIT, this, getOwner()), this.damage);
             target.addStatusEffect(new StatusEffectInstance(ModStatusEffects.DAZED, DAZED_DURATION, 0, false, false, true), this);
+            if (getOwner() instanceof LivingEntity owner) {
+                owner.onAttacking(target);
+            }
         }
     }
 

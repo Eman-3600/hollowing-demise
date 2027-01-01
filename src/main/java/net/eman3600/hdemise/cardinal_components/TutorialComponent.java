@@ -87,7 +87,7 @@ public class TutorialComponent implements AutoSyncedComponent, ServerTickingComp
                 if (!player.getAbilities().flying)
                     tutorials.add(FLIGHT_TUTORIAL);
                 tutorials.add(MATERIALIZE_TUTORIAL);
-            } else if (sc.isSoulless() && player.getEntityWorld().isDay() && sc.getSoul() >= SoulComponent.SOUL_PER_VESSEL) {
+            } else if (sc.getSoulType().canVanish() && player.getEntityWorld().isDay() && sc.getSoul() >= SoulComponent.SOUL_PER_VESSEL) {
                 tutorials.add(VANISH_TUTORIAL);
             } else if (sc.getSoulType() == ModSoulTypes.CONSTRUCT) {
                 tutorials.add(JETPACK_TUTORIAL);
