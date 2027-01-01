@@ -149,12 +149,12 @@
     "block.hdemise.soulroot": "Soulroot",
 
 
-    "tutorial.hdemise.ghost.materialize": "Hold %2$s to MATERIALIZE",
-    "tutorial.hdemise.ghost.vanish": "Hold %2$s to VANISH",
-    "tutorial.hdemise.ghost.flight": "Double tap %3$s to FLY",
-    "tutorial.hdemise.focus": "Hold %1$s to FOCUS and HEAL",
-    "tutorial.hdemise.lunge": "Press %2$s to LUNGE",
-    "tutorial.hdemise.jetpack": "Press %2$s to TOGGLE JETPACK",
+    "tutorial.hdemise.ghost.materialize": "Hold %2$s to Materialize",
+    "tutorial.hdemise.ghost.vanish": "Hold %2$s to Vanish",
+    "tutorial.hdemise.ghost.flight": "Double tap %3$s to Fly",
+    "tutorial.hdemise.focus": "Hold %1$s to Focus and Heal",
+    "tutorial.hdemise.lunge": "Press %2$s to Lunge",
+    "tutorial.hdemise.jetpack": "Press %2$s to Toggle Jetpack",
 
 
     "entity.hdemise.villager.mortician": "Mortician",
