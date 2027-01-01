@@ -1,5 +1,7 @@
 package net.eman3600.hdemise.entity;
 
+import net.eman3600.hdemise.datagen.ModDamageTypeProvider;
+import net.eman3600.hdemise.init.entity.ModDamageTypes;
 import net.eman3600.hdemise.init.entity.ModEntities;
 import net.eman3600.hdemise.init.entity.ModStatusEffects;
 import net.minecraft.entity.Entity;
@@ -131,7 +133,7 @@ public class FlyingSpiritEntity extends ProjectileEntity {
         if (entity != getOwner() && !affectedEntities.contains(entity) && entity instanceof LivingEntity target && getEntityWorld() instanceof ServerWorld world) {
             affectedEntities.add(entity);
 
-            target.damage(world, world.getDamageSources().indirectMagic(this, getOwner()), this.damage);
+            target.damage(world, ModDamageTypeProvider.create(world, ModDamageTypes.SPIRIT, this, getOwner()), this.damage);
             target.addStatusEffect(new StatusEffectInstance(ModStatusEffects.DAZED, DAZED_DURATION, 0, false, false, true), this);
         }
     }

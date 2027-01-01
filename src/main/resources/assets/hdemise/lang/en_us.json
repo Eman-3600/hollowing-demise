@@ -38,7 +38,7 @@
     "item.hdemise.golem_strength_belt": "Belt of Golem Strength",
     "item.hdemise.bottled_tear": "Bottled Tear",
     "item.hdemise.brute_gauntlet": "Brutish Gauntlet",
-    "item.hdemise.brute_gauntlet.tooltip": "Reduces incoming damage by 10%",
+    "item.hdemise.brute_gauntlet.tooltip": "Reduces incoming damage by 15%",
     "item.hdemise.sticky_hand": "Sticky Hand",
     "item.hdemise.stardust": "Stardust",
     "item.hdemise.stardust.tooltip": "Increases mining speed by 25%",
@@ -305,8 +305,8 @@
 
     "death.attack.hdemise.vigor_failed": "%s ran out of time",
     "death.attack.hdemise.vigor_failed.player": "%s ran out of time whilst fighting %s",
-    "death.attack.hdemise.spirit": "%s was condemned",
-    "death.attack.hdemise.spirit.player": "%s was condemned by %s",
+    "death.attack.hdemise.spirit": "%1$s was blasted by %2$s's flying spirit",
+    "death.attack.hdemise.spirit.item": "%1$s was blasted by %2$s's flying spirit",
 
 
 

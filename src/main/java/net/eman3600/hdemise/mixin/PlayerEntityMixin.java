@@ -105,7 +105,7 @@ public abstract class PlayerEntityMixin extends PlayerLikeEntity implements Play
         if (sc.hasAugment(ModItems.BRUTE_GAUNTLET)
                 && !source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY)
                 && !source.isIn(DamageTypeTags.BYPASSES_RESISTANCE)) {
-            amount *= .9f;
+            amount *= .85f;
         }
 
         return amount;

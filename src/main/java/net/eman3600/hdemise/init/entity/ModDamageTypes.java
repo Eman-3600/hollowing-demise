@@ -12,6 +12,7 @@ import static net.eman3600.hdemise.HDemise.MODID;
 public class ModDamageTypes {
 
     public static final RegistryKey<DamageType> VIGOR_FAILED = keyOf("vigor_failed");
+    public static final RegistryKey<DamageType> SPIRIT = keyOf("spirit");
 
 
 
