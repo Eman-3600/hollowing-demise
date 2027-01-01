@@ -15,7 +15,7 @@ public class ModDamageTypeProvider {
 
 
     public static void bootstrap(Registerable<DamageType> context) {
-        context.register(ModDamageTypes.SPIRIT, new DamageType("hdemise.spirit", .1f, DamageEffects.HURT));
+        context.register(ModDamageTypes.SPIRIT, new DamageType("hdemise.spirit", 0f, DamageEffects.HURT));
     }
 
     public static DamageSource create(World world, RegistryKey<DamageType> key) {

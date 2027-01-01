@@ -1215,6 +1215,20 @@ public class SoulComponent implements AutoSyncedComponent, ServerTickingComponen
 
             if (hasSolarSickness(true)) {
 
+                Random random = player.getRandom();
+                if (random.nextInt(50) == 0) {
+                    player.getEntityWorld().playSound(
+                            null,
+                            player.getX() + 0.5,
+                            player.getY(),
+                            player.getZ() + 0.5,
+                            SoundEvents.BLOCK_FIRE_AMBIENT,
+                            SoundCategory.PLAYERS,
+                            0.5f + random.nextFloat(),
+                            random.nextFloat() * 0.7f + 0.6f
+                    );
+                }
+
                 if (soul <= EXHAUSTION_THRESHOLD) {
                     if (shouldSetOnFire()) {
                         player.setOnFireFor(8f);
