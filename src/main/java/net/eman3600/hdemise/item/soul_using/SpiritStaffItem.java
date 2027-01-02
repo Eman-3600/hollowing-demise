@@ -2,15 +2,10 @@ package net.eman3600.hdemise.item.soul_using;
 
 import net.eman3600.hdemise.entity.FlyingSpiritEntity;
 import net.eman3600.hdemise.init.entity.ModAttributes;
-import net.eman3600.hdemise.util.RayHelper;
 import net.minecraft.component.type.TooltipDisplayComponent;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.projectile.ProjectileEntity;
-import net.minecraft.entity.projectile.SmallFireballEntity;
-import net.minecraft.entity.projectile.WindChargeEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.WindChargeItem;
 import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
@@ -20,7 +15,6 @@ import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Colors;
 import net.minecraft.util.Hand;
-import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
 import java.util.function.Consumer;
@@ -46,7 +40,7 @@ public class SpiritStaffItem extends Item implements SoulCostItem {
 
                 FlyingSpiritEntity proj = new FlyingSpiritEntity(world, user, user.getEyePos());
                 proj.setDamage(damage);
-                ProjectileEntity.spawnWithVelocity(
+                FlyingSpiritEntity.spawnWithGlobalVelocity(
                         (world2, shooter, s) -> proj,
                         serverWorld,
                         stack,

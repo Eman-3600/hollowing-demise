@@ -11,6 +11,7 @@ import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.projectile.ProjectileEntity;
 import net.minecraft.entity.projectile.ProjectileUtil;
+import net.minecraft.item.ItemStack;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvents;
@@ -20,6 +21,7 @@ import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.Box;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
@@ -163,5 +165,23 @@ public class FlyingSpiritEntity extends ProjectileEntity {
         super.readCustomData(view);
 
         this.damage = view.getFloat("damage", 6f);
+    }
+
+    public static <T extends ProjectileEntity> T spawnWithGlobalVelocity(
+            ProjectileEntity.ProjectileCreator<T> creator, ServerWorld world, ItemStack projectileStack, LivingEntity shooter, float roll, float power, float divergence
+    ) {
+        return spawn(
+                creator.create(world, shooter, projectileStack),
+                world,
+                projectileStack,
+                entity -> setGlobalVelocity(entity, shooter.getPitch(), shooter.getYaw(), roll, power, divergence)
+        );
+    }
+
+    public static <T extends ProjectileEntity> void setGlobalVelocity(T projectile, float pitch, float yaw, float roll, float speed, float divergence) {
+        float f = -MathHelper.sin(yaw * (float) (Math.PI / 180.0)) * MathHelper.cos(pitch * (float) (Math.PI / 180.0));
+        float g = -MathHelper.sin((pitch + roll) * (float) (Math.PI / 180.0));
+        float h = MathHelper.cos(yaw * (float) (Math.PI / 180.0)) * MathHelper.cos(pitch * (float) (Math.PI / 180.0));
+        projectile.setVelocity(f, g, h, speed, divergence);
     }
 }
