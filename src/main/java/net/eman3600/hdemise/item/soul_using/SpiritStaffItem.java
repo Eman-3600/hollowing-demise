@@ -74,7 +74,7 @@ public class SpiritStaffItem extends Item implements SoulCostItem {
             spendSoul(user, stack);
             stack.damage(1, user, hand.getEquipmentSlot());
             if (!user.isCreative()) {
-                user.getItemCooldownManager().set(stack, 16);
+                user.getItemCooldownManager().set(stack, 12);
             }
             return ActionResult.SUCCESS;
         }
