@@ -7,10 +7,8 @@ import net.eman3600.hdemise.init.entity.ModStatusEffects;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.ProjectileDeflection;
 import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.effect.StatusEffectInstance;
-import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.projectile.ProjectileEntity;
 import net.minecraft.entity.projectile.ProjectileUtil;
 import net.minecraft.particle.ParticleTypes;
@@ -21,9 +19,9 @@ import net.minecraft.storage.WriteView;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
+import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.random.Random;
-import net.minecraft.world.RaycastContext;
 import net.minecraft.world.World;
 
 import java.util.*;
@@ -39,7 +37,7 @@ public class FlyingSpiritEntity extends ProjectileEntity {
     private static final int DAZED_DURATION = 70;
     private static final double COLLISION_DRAG = .5;
     private static final int COLLISION_LIFETIME = 9;
-    private static final double LENIENCY = .5;
+    private static final double LENIENCY = .05;
 
     public FlyingSpiritEntity(EntityType<? extends FlyingSpiritEntity> entityType, World world) {
         super(entityType, world);
@@ -70,16 +68,11 @@ public class FlyingSpiritEntity extends ProjectileEntity {
         double f = velocity.y;
         double g = velocity.z;
 
-        Vec3d vec3d = this.getEntityPos();
         double h = this.getX() + e;
         double j = this.getY() + f;
         double k = this.getZ() + g;
 
-        BlockHitResult blockHitResult = this.getEntityWorld()
-                .getCollisionsIncludingWorldBorder(
-                        new RaycastContext(vec3d, vec3d.add(velocity), RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, this)
-                );
-        this.applyCollision(blockHitResult);
+        calculateCollisions(getBoundingBox().expand(LENIENCY), velocity);
 
         HitResult hitResult = ProjectileUtil.getCollision(this, this::canHit);
         if (hitResult.getType() != HitResult.Type.MISS && isAlive()) {
@@ -141,53 +134,21 @@ public class FlyingSpiritEntity extends ProjectileEntity {
         }
     }
 
-    protected Collection<EntityHitResult> collectPiercingCollisions(Vec3d from, Vec3d to) {
-        return ProjectileUtil.collectPiercingCollisions(
-                this.getEntityWorld(), this, from, to, this.getBoundingBox().expand(LENIENCY).stretch(this.getVelocity()).expand(1.0), this::canHit, false
-        );
-    }
+    private void calculateCollisions(Box hitbox, Vec3d velocity) {
+        Vec3d step = velocity.multiply(.25);
 
-    private void applyCollision(BlockHitResult blockHitResult) {
-        // Safety limit
-        int i = 0;
-        while (this.isAlive() && i++ < 100) {
-            Vec3d vec3d = this.getEntityPos();
-            ArrayList<EntityHitResult> arrayList = new ArrayList<>(this.collectPiercingCollisions(vec3d, blockHitResult.getPos()));
-            arrayList.sort(Comparator.comparingDouble(entityHitResultx -> vec3d.squaredDistanceTo(entityHitResultx.getEntity().getEntityPos())));
-            EntityHitResult entityHitResult = arrayList.isEmpty() ? null : arrayList.get(0);
-            Vec3d vec3d2 = Objects.requireNonNullElse(entityHitResult, blockHitResult).getPos();
-            this.setPosition(vec3d2);
-            this.tickBlockCollision(vec3d, vec3d2);
-            if (this.portalManager != null && this.portalManager.isInPortal()) {
-                this.tickPortalTeleportation();
-            }
+        ArrayList<Entity> collidedEntities = new ArrayList<>();
 
-            if (arrayList.isEmpty()) {
-                if (this.isAlive() && blockHitResult.getType() != HitResult.Type.MISS) {
-                    this.hitOrDeflect(blockHitResult);
-                    this.velocityDirty = true;
-                }
-                break;
-            } else if (this.isAlive()) {
-                ProjectileDeflection projectileDeflection = this.hitOrDeflect(arrayList);
-                this.velocityDirty = true;
-                if (projectileDeflection == ProjectileDeflection.NONE) {
-                    continue;
-                }
-                break;
-            }
+        for (int i = 1; i <= 4; i++) {
+            quarterTickCollision(hitbox.offset(step.multiply(i)), collidedEntities);
         }
     }
 
-    private ProjectileDeflection hitOrDeflect(Collection<EntityHitResult> hitResults) {
-        for (EntityHitResult entityHitResult : hitResults) {
-            ProjectileDeflection projectileDeflection = this.hitOrDeflect(entityHitResult);
-            if (!this.isAlive() || projectileDeflection != ProjectileDeflection.NONE) {
-                return projectileDeflection;
-            }
+    private void quarterTickCollision(Box box, List<Entity> entities) {
+        for (Entity entity : getEntityWorld().getEntitiesByClass(Entity.class, box, e -> e != this && !entities.contains(e))) {
+            onEntityHit(new EntityHitResult(entity));
+            entities.add(entity);
         }
-
-        return ProjectileDeflection.NONE;
     }
 
     @Override
